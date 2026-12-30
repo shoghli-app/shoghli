@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شغلي</title>
+<meta name="theme-color" content="#0f4c4a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--amber:#f2b33d;--bg:#f5f7f6;--card:#fff;--ink:#141a26;--mute:#566073;--line:#dde2ec;--blue:#0f4c4a;--on:#fff;--soft:#e4eeec;--red:#b42318}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1514;--card:#1a1f2a;--ink:#eef1f7;--mute:#a3acbf;--line:#2c3342;--blue:#6fd0c4;--on:#10131a;--soft:#223230;--red:#ff8a80}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px 'IBM Plex Sans Arabic',system-ui,sans-serif}
+main{max-width:560px;margin:auto;padding:16px 14px 90px}h1{font-size:24px;margin:8px 0}h2{font-size:16px;margin:18px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:8px}
+input,select,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px;width:100%;margin-bottom:8px;min-height:44px}
+button{font:inherit;font-weight:600;border:0;border-radius:10px;padding:9px 14px;min-height:44px;background:var(--blue);color:var(--on);cursor:pointer}
+button.alt{background:var(--soft);color:var(--ink)}.row{display:flex;gap:8px;align-items:center}.row>*{margin-bottom:0}
+.mute{color:var(--mute);font-size:13px}.late{color:var(--red);font-weight:600}.done{text-decoration:line-through;opacity:.6}
+input[type=checkbox]{width:24px;height:24px;min-height:0;margin:0;flex:none}
+.tag{background:var(--soft);border-radius:99px;padding:1px 8px;font-size:12px}
+.wa{display:block;text-align:center;background:#1f7a4a;color:#fff;border-radius:10px;padding:10px;margin-bottom:8px;text-decoration:none;font-weight:600}
+#help{position:fixed;top:10px;left:10px;z-index:2}#help summary{list-style:none;width:44px;height:44px;border-radius:50%;background:var(--blue);color:var(--on);display:grid;place-items:center;font-size:20px;font-weight:700;cursor:pointer}#help summary::-webkit-details-marker{display:none}#help .card{position:absolute;left:0;width:min(290px,85vw);box-shadow:0 8px 24px #0004}
+#app>.row:first-child{margin-left:52px}
+.logo{width:88px;height:88px}.logo.sm{width:32px;height:32px}
+#welcome{position:fixed;inset:0;z-index:5;background:#0f4c4a;color:#fff;display:grid;place-items:center;text-align:center;padding:24px}#welcome[hidden]{display:none}#welcome form{width:min(320px,100%)}#welcome .logo{border:2px solid #f2b33d;border-radius:24px}#welcome button{width:100%;background:var(--amber);color:#141a26}#welcome select{background:#fff;color:#141a26}#welcome input{background:#fff;color:#141a26;text-align:center}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;margin-top:8px}.cal .mute{font-size:11px}.cal .d{background:var(--card);color:var(--ink);padding:4px 0;min-width:0}.cal .sel{background:var(--blue);color:var(--on)}.cal i{display:block;font-style:normal;font-size:10px;height:14px;color:var(--amber)}
+.chips{display:flex;gap:6px;overflow-x:auto;margin-bottom:8px}.chips button{flex:none}.chips .on{background:var(--blue);color:var(--on)}.urg{background:var(--red);color:var(--bg)}.high{background:var(--amber);color:#141a26}.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;align-items:flex-start}.slide{flex:0 0 100%;min-width:0;scroll-snap-align:start}summary{cursor:pointer;min-height:32px}textarea[readonly]{opacity:.7}
+nav{position:fixed;bottom:0;inset-inline:0;display:flex;background:var(--card);border-top:1px solid var(--line)}
+nav button{flex:1;background:none;color:var(--mute);border-radius:0;min-height:56px;padding:4px}nav button.on{color:var(--blue)}
+</style>
+</head>
+<body>
+<section id="welcome" hidden><form id="hello"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#0f4c4a"/><path d="M17 33l10 10 21-22" fill="none" stroke="#f2b33d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg><h1>كل الهلا بيك بـ<span style="color:var(--amber)">شغلي</span></h1><p>كل شغلك گدام عينك</p><input id="em" type="email" dir="ltr" aria-label="الإيميل" placeholder="الإيميل" autocomplete="username" required><input id="pw" type="password" dir="ltr" aria-label="كلمة السر" placeholder="كلمة السر" autocomplete="current-password" required><p id="lerr" role="alert"></p><button>يلا نبلّش</button><p dir="ltr" style="font-size:12px;opacity:.8;margin-top:24px">By Zahraa Mohammed</p></form></section>
+<main id="app"></main>
+<nav id="nav"></nav>
+<details id="help"><summary aria-label="شلون أستخدم التطبيق">؟</summary><div class="card">
+<b>شلون تستخدمه</b>
+<p>➕ <b>مهمة جديدة:</b> من "اللوحة" (للمدير والليدر)</p>
+<p>✅ <b>خلصت؟</b> أشّر المربع، تنتقل للمرحلة اللي بعدها</p>
+<p>👥 <b>الليدر:</b> المهمة توصله ويوزعها من تفاصيلها</p>
+<p>👆 <b>التفاصيل:</b> اضغط على اسم المهمة</p>
+<p>⏰ <b>تذكير خاص:</b> من "شغلي"</p>
+<p>⚙️ <b>تغيير الأسماء:</b> من "الإعدادات" (للمدير)</p></div></details>
+<script>
+const day=n=>{const d=new Date();d.setDate(d.getDate()+n);return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const SB='https://qpavkkfmmkvctanjqpdy.supabase.co',PK='sb_publishable_dMLkBvHr4vgzE2_Rbtzvgg_VBblB_w2',SK='shoghli-session';
+const uid=()=>'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+let ses=null;try{ses=JSON.parse(localStorage.getItem(SK))}catch(e){}
+const keep=v=>{ses=v;try{v?localStorage.setItem(SK,JSON.stringify(v)):localStorage.removeItem(SK)}catch(e){}};
+async function auth(type,body){const r=await fetch(SB+'/auth/v1/token?grant_type='+type,{method:'POST',headers:{apikey:PK,'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json();if(!r.ok)throw Object.assign(Error(j.error_description||j.msg||'auth'),{status:r.status});keep({access:j.access_token,refresh:j.refresh_token,exp:Date.now()+j.expires_in*1000,email:j.user.email})}
+async function api(path,opt={}){if(!ses)throw Error('out');
+if(Date.now()>ses.exp-60000)try{await auth('refresh_token',{refresh_token:ses.refresh})}catch(e){if(e.status<500)logout();throw e}
+const r=await fetch(SB+path,{...opt,headers:{apikey:PK,Authorization:'Bearer '+ses.access,'Content-Type':'application/json',...opt.headers}});
+if(!r.ok)throw Object.assign(Error(await r.text()),{status:r.status});const t=await r.text();return t?JSON.parse(t):null}
+const empty=()=>({me:'',team:[],boards:[],clients:[],tasks:[],rem:[],reqs:[],occ:[],label:'العملاء',tpl:'mkt',pub:'',asst:''});
+let S=empty(),base=new Map(),ready_=false;
+const KINDS={task:'tasks',rem:'rem',req:'reqs',occ:'occ',board:'boards',client:'clients'};
+function rows(){const m=new Map();
+for(const x of S.team)m.set('members:'+x.id,{id:x.id,email:x.email,name:x.name,role:x.role||'',is_admin:!!x.admin});
+for(const[kind,k]of Object.entries(KINDS))for(const x of S[k]||[]){x.id=x.id||uid();x.ord=x.ord||Date.now()+m.size/1000;m.set('items:'+x.id,{id:x.id,kind,owner:kind==='rem'?x.by:null,data:x})}
+m.set('items:config',{id:'config',kind:'config',owner:null,data:{label:S.label,tpl:S.tpl,pub:S.pub,asst:S.asst,hideDays:!!S.hideDays,hideReqs:!!S.hideReqs}});return m}
+const snap=()=>new Map([...rows()].map(([k,v])=>[k,JSON.stringify(v)]));
+async function push(){const now=snap(),changed=[...now].filter(([k,v])=>base.get(k)!==v),gone=[...base.keys()].filter(k=>!now.has(k));
+const admin=(S.team.find(m=>m.id===S.me)||{}).admin;
+for(const table of['members','items']){const c=changed.filter(([k,v])=>k.startsWith(table+':')&&(admin||k!=='items:config'));
+if(c.length){await api('/rest/v1/'+table,{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:'['+c.map(x=>x[1]).join(',')+']'});c.forEach(([k,v])=>base.set(k,v))}}
+for(const k of gone){const[table,id]=k.split(':');await api('/rest/v1/'+table+'?id=eq.'+encodeURIComponent(id),{method:'DELETE'});base.delete(k)}}
+async function all(path){let out=[];for(let o=0;;o+=1000){const p=await api(path+'&limit=1000&offset='+o);out=out.concat(p);if(p.length<1000)return out}}
+async function pull(){const[team,items]=await Promise.all([all('/rest/v1/members?select=*&order=is_admin.desc,id'),all('/rest/v1/items?select=id,kind,data&order=id')]);
+const me_=team.find(m=>m.email.toLowerCase()===ses.email.toLowerCase());if(!me_){logout('هذا الإيميل مو مضاف للفريق. كلم المدير.');return}
+const n=empty();n.me=me_.id;n.team=team.map(m=>({id:m.id,email:m.email,name:m.name,role:m.role,admin:m.is_admin}));
+for(const i of items){if(i.kind==='config')Object.assign(n,i.data);else if(KINDS[i.kind])n[KINDS[i.kind]].push({...i.data,id:i.id})}
+for(const k of Object.values(KINDS))n[k].sort((a,b)=>a.ord-b.ord);
+const fresh_=!n.boards.length;S=n;base=snap();
+if(fresh_){if(!me_.is_admin){msg='المدير بعده ما فتح التطبيق أول مرة.';return}S.boards=TB.mkt.map(mk)}}
+let queue=Promise.resolve(),failed=false,dirty=false,seen_='';
+const sync=(read=true)=>queue=queue.then(async()=>{if(!ses)return;try{await push();
+const typing=dirty||/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||'');
+if(read&&!(ready_&&typing)){await pull();if(!ses)return;ready_=true;await push();const now=JSON.stringify([...base]);if(now!==seen_){seen_=now;render()}}
+if(failed){failed=false;msg='';render()}}
+catch(e){failed=true;if(ses){msg=e.status===403||e.status===401?'ما عندك صلاحية لهذا التعديل.':'ما انحفظ بعد، تأكد من النت.';if(e.status===403){base=new Map();ready_=false;await pull().then(()=>ready_=true).catch(()=>{})}render()}}});
+function logout(text){keep(null);S=empty();base=new Map();ready_=false;seen_='';welcome.hidden=false;lerr.textContent=text||''}
+const WORLD={'01-01':'رأس السنة','01-06':'عيد الجيش العراقي','01-24':'اليوم الدولي للتعليم','02-04':'اليوم العالمي للسرطان','02-14':'عيد الحب','03-01':'عيد المعلم بالعراق','03-08':'يوم المرأة العالمي','03-20':'يوم السعادة','03-21':'عيد الأم ونوروز','03-22':'يوم المياه العالمي','04-07':'يوم الصحة العالمي','04-22':'يوم الأرض','04-23':'يوم الكتاب','05-01':'عيد العمال','05-12':'يوم التمريض','06-05':'يوم البيئة','06-21':'يوم الأب (بعدة دول عربية)','08-12':'يوم الشباب','08-19':'يوم التصوير','09-21':'يوم السلام','09-27':'يوم السياحة','10-01':'يوم القهوة ويوم المسنين','10-03':'اليوم الوطني العراقي','10-05':'يوم المعلم العالمي','10-10':'يوم الصحة النفسية','11-14':'يوم السكري','11-19':'يوم الرجل','11-20':'يوم الطفل','12-10':'يوم حقوق الإنسان','12-18':'يوم اللغة العربية'};
+let month=day(0).slice(0,7),sel=day(0);
+const occ=d=>[S.hideDays?null:WORLD[d.slice(5)],...(S.occ||[]).filter(o=>o.date===d).map(o=>o.name)].filter(Boolean);
+function calendar(){const[y,m]=month.split('-').map(Number),n=new Date(y,m,0).getDate(),off=(new Date(y,m-1,1).getDay()+1)%7;
+let g=['سبت','أحد','اثنين','ثلاثا','أربعا','خميس','جمعة'].map(x=>`<span class="mute">${x}</span>`).join('')+'<span></span>'.repeat(off);
+for(let i=1;i<=n;i++){const d=month+'-'+String(i).padStart(2,'0'),o=occ(d).length,t=mine().filter(x=>x.due===d).length;
+g+=`<button class="d ${d===sel?'sel':''}" data-day="${d}" aria-label="${d}${o?' مناسبة':''}${t?' مهام '+t:''}">${i}<i>${o?'★':''}${t?'●':''}</i></button>`}
+const inMonth=[];for(let i=1;i<=n;i++){const d=month+'-'+String(i).padStart(2,'0');occ(d).forEach(x=>inMonth.push(`<div>★ <b>${i}</b> ${esc(x)}</div>`))}
+return `<h1>التقويم</h1><div class="row"><button class="alt" data-month="-1">السابق</button><b style="flex:1;text-align:center">${new Date(y,m-1,1).toLocaleDateString('ar-IQ',{month:'long',year:'numeric'})}</b><button class="alt" data-month="1">التالي</button></div><div class="cal">${g}</div>
+<h2>${sel}</h2>${occ(sel).map(x=>`<div class="card">★ ${esc(x)}</div>`).join('')}${mine().filter(t=>t.due===sel).map(card).join('')||'<p class="mute">ماكو مهام بهذا اليوم.</p>'}
+<form data-add="occ" class="row"><input name="name" placeholder="أضف مناسبة لهذا اليوم" aria-label="مناسبة" required><button>＋</button></form>
+<h2>مناسبات الشهر</h2><div class="card">${inMonth.join('')||'ماكو مناسبات محفوظة.'}</div>`}
+const TPL={mkt:{n:'تسويق',label:'العملاء',st:['تصميم','مراجعة','موافقة','جاهز للنشر','منشور'],appr:2,notify:3},
+sales:{n:'مبيعات',label:'الزبائن',st:['مهتم','تواصل','عرض سعر','متابعة','تم البيع'],appr:-1,notify:-1},
+biz:{n:'إدارة أعمال',label:'المشاريع',st:['جديد','قيد التنفيذ','مراجعة','مكتمل'],appr:2,notify:-1}};
+const TB={mkt:[['النشر',['تصميم','مراجعة','موافقة','جاهز للنشر','منشور'],2,3,''],['تصوير فيديو',['المهمة','كتابة الفكرة','التصوير','المونتاج','موافقة','تم التسليم'],4,-1,'العنوان\nالمطلوب بالفيديو'],['صور',['المهمة','التصوير','التعديل','تم التسليم'],-1,-1,'العنوان\nعدد الصور المطلوبة']],
+sales:[['المبيعات',TPL.sales.st,-1,-1,'']],biz:[['المشاريع',TPL.biz.st,2,-1,'']]};
+const mk=([n,st,a,f,form])=>{const x=st.map(n=>({id:uid(),name:n}));return{id:uid(),name:n,st:x,appr:a<0?'':x[a].id,notify:f<0?'':x[f].id,form}};
+const board=t=>S.boards.find(b=>b.st.some(x=>x.id===t.stage))||S.boards[0];
+const stage=id=>S.boards.flatMap(b=>b.st).find(x=>x.id===id)||{name:'—'};
+const last=t=>board(t).st.at(-1).id;
+const closed=t=>t.stage===last(t)||!!t.lost;
+function move(t,to){const st=board(t).st,i=st.findIndex(x=>x.id===t.stage),j=st.findIndex(x=>x.id===to);if(j<0||i===j)return;
+if(j>i&&t.who)(t.did=t.did||[]).push(t.who);t.stage=to;const lead=st[j].lead;t.wait=!!lead&&j<st.length-1;if(t.wait)t.who=lead}
+function applyTpl(k){const T=TPL[k];if(!T)return;const old=S.boards,nb=TB[k].map(mk);
+S.tasks.forEach(t=>{const o=board(t),bi=old.indexOf(o),i=o.st.findIndex(x=>x.id===t.stage),n=(nb[bi]||nb[0]).st;t.stage=n[i===o.st.length-1?n.length-1:Math.min(i,n.length-2)].id;t.wait=false});
+S.boards=nb;S.tpl=k;S.label=T.label}
+let bid='',sb='';
+const cur_b=id=>S.boards.find(b=>b.id===id)||S.boards[0];
+const PRI={urg:'عاجل',high:'عالي',low:'واطي'};
+const priOpts=v=>`<option value="">أولوية عادية</option>`+Object.entries(PRI).map(([k,n])=>`<option value="${k}" ${k===v?'selected':''}>${n}</option>`).join('');
+const rank=t=>({urg:0,high:1,low:3})[t.pri]??2;
+const links=v=>(String(v||'').match(/https:\/\/[^\s"<>]+/g)||[]).map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener" style="display:block;color:var(--blue);overflow-wrap:anywhere;margin-bottom:8px">${esc(u)}</a>`).join('');
+let tab='today',client='all',open=null,msg='';
+const save=()=>{dirty=false;sync(false)};
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const me=()=>S.team.find(m=>m.id===S.me)||{};
+const name=id=>(S.team.find(m=>m.id===id)||{}).name||'—';
+const isPub=()=>S.me===S.pub;
+const ready=t=>t.stage===board(t).notify&&!t.lost;
+const mine=()=>S.tasks.filter(t=>me().admin||t.who===S.me||stage(t.stage).lead===S.me||(isPub()&&ready(t)));
+const opts=(l,v)=>l.map(x=>`<option value="${x.id}" ${x.id===v?'selected':''}>${esc(x.name)}${x.role?' · '+esc(x.role):''}</option>`).join('');
+const card=t=>`<div class="card"><div class="row"><input type="checkbox" aria-label="خلصت المرحلة" data-next="${t.id}" ${closed(t)?'checked disabled':''}><button class="alt" style="flex:1;text-align:start" data-open="${t.id}"><span class="${closed(t)?'done':''}">${esc(t.title)}</span> ${t.pri?`<span class="tag ${t.pri}">${PRI[t.pri]}</span> `:''}${t.wait?'<span class="tag">بانتظار التوزيع</span> ':''}${chips(t)}${(t.subs||[]).length?` <span class="mute">☑ ${t.subs.filter(x=>x.done).length}/${t.subs.length}</span>`:''}<br><span class="mute">${esc((S.clients.find(c=>c.id===t.c)||{}).name)} · ${esc(name(t.who))} · ${esc(stage(t.stage).name)}</span> ${t.due&&t.due<day(0)&&!closed(t)?'<span class="late">متأخر</span>':`<span class="mute">${t.due||''}</span>`}</button></div></div>`;
+const chips=t=>String(t.tags||'').split(/[,،]/).map(x=>x.trim()).filter(Boolean).map(x=>`<span class="tag">${esc(x)}</span>`).join(' ');
+function detail(){const t=S.tasks.find(x=>x.id===open),a=me().admin,bd=board(t),c=S.clients.find(x=>x.id===t.c)||{},give=a||stage(t.stage).lead===S.me;return `<button class="alt" data-back>رجوع</button><h1>${esc(t.title)}</h1>
+<div class="card"><b>${esc(c.name)}</b>${c.type?' · '+esc(c.type):''}${c.phone?`<br><a href="tel:${esc(c.phone)}" style="color:var(--blue)" dir="ltr">${esc(c.phone)}</a>`:''}<br><span class="mute">البورد: ${esc(bd.name)}</span></div>
+<label>المسؤول<select data-f="who" ${give?'':'disabled'}>${opts(S.team,t.who)}</select></label>
+<label>الأولوية<select data-f="pri" ${give?'':'disabled'}>${priOpts(t.pri)}</select></label>
+<label>المرحلة<select data-f="stage">${opts(a?bd.st:bd.st.filter((s,i)=>s.id===t.stage||i<=allowed(t)),t.stage)}</select></label>
+<label>الموعد<input type="date" data-f="due" value="${t.due}"></label>
+${S.tpl==='sales'?`<label>ما تم البيع؟ اكتب السبب<input data-f="lost" value="${esc(t.lost)}" placeholder="اتركه فارغ إذا بعده مفتوح"></label>`:''}
+<label>الكابشن والملاحظات<textarea rows="4" data-f="note">${esc(t.note)}</textarea></label>
+<label>روابط الملفات والصور (Drive)<textarea rows="2" data-f="link" placeholder="الصق الرابط هنا">${esc(t.link)}</textarea></label>${links(t.link)}
+<label>التاكات (افصل بفارزة)<input data-f="tags" value="${esc(t.tags)}" placeholder="بوست، عربي، طباعة"></label>
+<a class="wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent('تذكير '+name(t.who)+': '+t.title+(t.due?' — الموعد '+t.due:''))}">تذكير واتساب</a>
+<button class="alt" data-copy>نسخ الكابشن</button> ${a?'<button class="alt" data-del="tasks">حذف المهمة</button>':''}
+<h2>المهام الفرعية</h2>${(t.subs||[]).map((x,i)=>`<label class="card row"><input type="checkbox" data-sub="${i}" ${x.done?'checked':''}><span class="${x.done?'done':''}">${esc(x.text)}</span></label>`).join('')}
+<form data-add="sub" class="row"><input name="text" placeholder="مهمة فرعية" aria-label="مهمة فرعية" required><button>＋</button></form>
+<h2>التعليقات</h2>${(t.coms||[]).map(x=>`<div class="card"><b>${esc(name(x.by))}</b> <span class="mute">${x.at}</span><br>${esc(x.text)}</div>`).join('')||'<p class="mute">ماكو تعليقات بعد.</p>'}
+<form data-add="com" class="row"><input name="text" placeholder="اكتب تعليق" aria-label="تعليق" required><button>أرسل</button></form>`}
+const allowed=t=>{const b=board(t),i=b.st.findIndex(s=>s.id===t.stage),p=b.st.findIndex(s=>s.id===b.appr),end=b.st.length-1;return p<0?end:i<=p?Math.min(i+1,p):end};
+const boss=()=>me().admin||S.me===S.asst;
+const reqOn=()=>boss()&&!S.hideReqs;
+function requests(){const a=me().admin,l=S.reqs||[],mon=day(0).slice(0,7),cn=id=>(S.clients.find(c=>c.id===id)||{}).name||'—';
+const st={new:'جديد',ok:'مقبول',wait:'مؤجل',out:'برا الاتفاق',no:'مرفوض'};
+return `<button class="alt" data-back>رجوع</button><h1>الطلبات</h1>
+<form data-add="req" class="card"><select name="c" aria-label="العميل">${opts(S.clients)}</select><textarea name="text" rows="2" placeholder="شنو يريد العميل؟" required></textarea><select name="via" aria-label="عن طريق"><option>واتساب</option><option>اتصال</option><option>لقاء</option><option>غير ذلك</option></select><button>أسجل الطلب</button></form>
+<h2>هذا الشهر</h2><div class="card">${S.clients.map(c=>{const x=l.filter(q=>q.c===c.id&&q.at.startsWith(mon));return `<div>${esc(c.name)}: ${x.length} طلب، ${x.filter(q=>q.st==='out').length} برا الاتفاق</div>`}).join('')}</div>
+<h2>الطلبات</h2>${l.slice().reverse().map(q=>`<div class="card"><b>${esc(cn(q.c))}</b> <span class="tag">${st[q.st]}</span><p style="margin:6px 0">${esc(q.text)}</p><span class="mute">عن طريق ${esc(q.via)} · ${q.at}</span>
+${q.st==='new'||q.st==='wait'?`<form data-add="accept" data-id="${q.id}" style="margin-top:8px"><select name="b" aria-label="البورد">${opts(S.boards)}</select><select name="who" aria-label="المسؤول">${opts(S.team)}</select><input type="date" name="due" value="${day(2)}" aria-label="الموعد"><button>أقبله وأحوله لمهمة</button></form><div class="row">${q.st==='new'?`<button class="alt" data-req="${q.id}:wait">أجّله</button>`:''}${a?`<button class="alt" data-req="${q.id}:out">برا الاتفاق</button><button class="alt" data-req="${q.id}:no">أرفضه</button>`:''}</div>`:''}</div>`).join('')||'<p class="mute">ماكو طلبات بعد.</p>'}`}
+let cur='';
+function clients(){const a=me().admin,l=a||S.me===S.asst?S.clients:S.clients.filter(c=>S.tasks.some(t=>t.c===c.id&&t.who===S.me));
+if(!l.length)return `<h1>${esc(S.label)}</h1><p class="mute">ماكو شي إلك بعد.</p>`;
+return `<h1>${esc(S.label)}</h1><div class="chips">${l.map(c=>`<button class="alt" data-go="${c.id}">${esc(c.name)}</button>`).join('')}</div><p class="mute">اسحب يمين ويسار للتنقل</p>
+<div class="slides">${l.map(c=>{const ts=mine().filter(t=>t.c===c.id),open_=ts.filter(t=>!closed(t)),mon=day(0).slice(0,7);
+const f=(k,label,rows)=>`<label>${label}<textarea rows="${rows}" data-cf="${c.id}:${k}" ${me().admin?'':'readonly'}>${esc(c[k])}</textarea></label>`;
+return `<section class="slide" id="sl-${c.id}" data-slide="${c.id}"><div class="card"><h2 style="margin:0">${esc(c.name)}</h2><span class="mute">${open_.length} مهمة مفتوحة · ${ts.length-open_.length} مكتمل${boss()?` · ${(S.reqs||[]).filter(q=>q.c===c.id&&q.at.startsWith(mon)).length} طلب هالشهر`:''}</span></div>
+<h2>المهام</h2>${open_.map(card).join('')||'<p class="mute">ماكو مهام مفتوحة.</p>'}
+<details class="card"><summary>الهوية والروابط</summary>${f('type','النوع (مطعم، مركز...)',1)}${f('phone','رقم التواصل',1)}${f('tone','نبرة الكلام',2)}${f('colors','الألوان',1)}${f('no','الممنوعات',2)}${f('links','روابط Drive والحسابات (بدون كلمات سر)',2)}
+${links(c.links)}</details></section>`}).join('')}</div>`}
+function stats(){const open_=S.tasks.filter(t=>!closed(t));
+return `<button class="alt" data-back>رجوع</button><h1>الإحصائيات</h1><p class="mute">تظهر للمدير فقط.</p>
+<h2>الفريق</h2>${S.team.map(m=>{const x=open_.filter(t=>t.who===m.id),late=x.filter(t=>t.due&&t.due<day(0)).length,done=S.tasks.reduce((n,t)=>n+(t.did||[]).filter(i=>i===m.id).length,0);return `<div class="card"><b>${esc(m.name)}</b><br>عليه هسه: ${x.length} · <span class="${late?'late':''}">متأخر: ${late}</span> · مراحل خلّصها: ${done}</div>`}).join('')}
+<h2>وين الشغل واكف؟</h2>${S.boards.map(b=>`<div class="card"><b>${esc(b.name)}</b>${b.st.slice(0,-1).map(s=>{const n=open_.filter(t=>t.stage===s.id).length;return n?`<div>${esc(s.name)}: ${n}</div>`:''}).join('')||'<div class="mute">ماكو شي معلق</div>'}</div>`).join('')}`}
+function view(){
+if(open==='stats'&&me().admin)return stats();
+if(open==='reqs'&&reqOn())return requests();
+if(open&&S.tasks.some(t=>t.id===open))return detail();
+const a=me().admin;
+if(tab==='today'){const l=mine().filter(t=>!closed(t)).sort((x,y)=>rank(x)-rank(y)||(x.due||'9').localeCompare(y.due||'9'));
+const pub=S.tasks.filter(t=>ready(t)&&(a||isPub()));
+const h=new Date().getHours();
+return `<h1>${h<12?'صباح الخير':'مساء الخير'}${S.user?' '+esc(S.user):''} 👋</h1>${pub.length?`<div class="card">🔔 ${pub.length} بانتظارك : ${pub.map(t=>esc(t.title)).join('، ')}</div>`:''}
+${(()=>{const w=l.filter(t=>t.wait&&t.who===S.me);return w.length?`<div class="card">👥 ${w.length} تنتظر توزيعك: ${w.map(t=>esc(t.title)).join('، ')}</div>`:''})()}
+<h2>مهامي</h2>${l.map(card).join('')||'<p class="mute">ما عندك شي معلق 🎉</p>'}
+<h2>تذكيراتي الخاصة</h2>${S.rem.filter(r=>r.by===S.me).map(r=>`<div class="card row"><input type="checkbox" data-rem="${r.id}" ${r.done?'checked':''}><span style="flex:1" class="${r.done?'done':''}">${esc(r.text)} <span class="${!r.done&&r.due&&r.due<day(0)?'late':'mute'}">${r.due}</span></span><button class="alt" data-delrem="${r.id}" aria-label="حذف">✕</button></div>`).join('')}
+<form data-add="rem" class="card"><input name="text" placeholder="شنو لازم أسوي؟" required><div class="row"><input type="date" name="due" value="${day(0)}"><button>أضيف</button></div></form>`}
+if(tab==='cal')return calendar();
+if(tab==='clients')return clients();
+if(tab==='board'){const b=cur_b(bid),l=mine().filter(t=>board(t)===b&&(client==='all'||t.c===client)),add=a||S.me===S.asst||b.st.some(s=>s.lead===S.me);
+const fields=String(b.form||'').split('\n').map(x=>x.trim()).filter(Boolean);
+return `<h1>اللوحة</h1>${reqOn()?`<button class="alt" style="width:100%;margin-bottom:8px" data-open="reqs">📥 الطلبات · ${(S.reqs||[]).filter(q=>q.st==='new').length} جديدة</button>`:''}${a?'<button class="alt" style="width:100%;margin-bottom:8px" data-open="stats">📊 الإحصائيات</button>':''}
+<div class="chips">${S.boards.map(x=>`<button class="alt ${x===b?'on':''}" data-board="${x.id}">${esc(x.name)}</button>`).join('')}</div>
+<input type="search" data-q placeholder="ابحث: عنوان، تاك، اسم" aria-label="بحث"><select data-client aria-label="العميل"><option value="all">الكل</option>${opts(S.clients,client)}</select>
+${add?`<details class="card"><summary><b>＋ مهمة جديدة</b></summary><form data-add="tasks"><input name="title" placeholder="عنوان المهمة" required><select name="c" aria-label="العميل">${opts(S.clients,client)}</select>${fields.map((f,i)=>`<input name="f${i}" placeholder="${esc(f)}" aria-label="${esc(f)}" required>`).join('')}<select name="pri" aria-label="الأولوية">${priOpts('')}</select>${b.st[0].lead?'':`<select name="who" aria-label="المسؤول">${opts(S.team)}</select>`}<input type="date" name="due" value="${day(1)}" aria-label="الموعد"><button>أضيف المهمة</button></form></details>`:''}
+${b.st.map(s=>{const x=l.filter(t=>t.stage===s.id).sort((x,y)=>rank(x)-rank(y));return `<h2>${esc(s.name)} · ${x.length}</h2>${x.map(card).join('')}`}).join('')}`}
+const list=(k,title)=>`<h2>${title}</h2>${S[k].map(x=>`<div class="row" style="margin-bottom:8px"><input value="${esc(x.name)}" data-name="${k}:${x.id}" aria-label="الاسم" title="${esc(x.email||'')}" ${a?'':'disabled'}>${k==='team'?`<input value="${esc(x.role)}" data-role="${x.id}" placeholder="البوزيشن" aria-label="البوزيشن" ${a?'':'disabled'}>`:''}${a?`<button class="alt" data-rm="${k}:${x.id}" aria-label="حذف">✕</button>`:''}</div>`).join('')}${a?`<form data-add="${k}" class="row" style="flex-wrap:${k==='team'?'wrap':'nowrap'}"><input name="name" placeholder="إضافة" required>${k==='team'?'<input name="role" placeholder="البوزيشن"><input name="email" type="email" dir="ltr" placeholder="الإيميل" required>':''}<button>＋</button></form>`:''}`;
+const e=cur_b(sb),dis=a?'':'disabled';
+const pick=(attr,title,v)=>`<label>${title}<select ${attr}="${e.id}" ${dis}><option value="">ماكو</option>${opts(e.st,v)}</select></label>`;
+const boards=`<h2>البوردات ومراحلها</h2><div class="chips">${S.boards.map(x=>`<button class="alt ${x===e?'on':''}" data-sb="${x.id}">${esc(x.name)}</button>`).join('')}</div>
+<div class="card"><label>اسم البورد<input data-bn="${e.id}" value="${esc(e.name)}" ${dis}></label>
+${e.st.map((s,i)=>`<div class="card"><div class="row"><input data-sn="${s.id}" value="${esc(s.name)}" aria-label="اسم المرحلة" ${dis}>${a?`<button class="alt" data-rmst="${s.id}" aria-label="حذف">✕</button>`:''}</div>${i<e.st.length-1?`<select data-lead="${s.id}" aria-label="ليدر المرحلة" style="margin:8px 0 0" ${dis}><option value="">بدون ليدر</option>${S.team.map(m=>`<option value="${m.id}" ${m.id===s.lead?'selected':''}>الليدر: ${esc(m.name)}</option>`).join('')}</select>`:''}</div>`).join('')}
+${a?`<form data-add="stage" class="row" style="margin-bottom:8px"><input name="name" placeholder="مرحلة جديدة" required><button>＋</button></form>`:''}
+${pick('data-appr','مرحلة موافقة المدير',e.appr)}${pick('data-notify','المرحلة اللي يطلع بيها تنبيه النشر',e.notify)}
+<label>فورمة المهمة (كل سطر خانة إجبارية)<textarea rows="3" data-form="${e.id}" placeholder="العنوان&#10;رقم التواصل" ${dis}>${esc(e.form)}</textarea></label>
+${a&&S.boards.length>1?`<button class="alt" data-rmb="${e.id}">حذف البورد</button>`:''}</div>
+${a?`<form data-add="board" class="row"><input name="name" placeholder="بورد جديد" required><button>＋</button></form>`:''}`;
+return `<h1>الإعدادات</h1><form data-add="pass" class="row" style="margin-bottom:8px"><input name="p" type="password" minlength="6" placeholder="كلمة سر جديدة" autocomplete="new-password" required><button>غيّرها</button></form><button class="alt" data-out>تسجيل خروج</button>${a?'':'<p class="mute">التعديل للمدير فقط.</p>'}
+${a?`<h2>قالب جاهز</h2><div class="row"><select id="tpl" aria-label="القالب">${Object.entries(TPL).map(([k,v])=>`<option value="${k}" ${k===S.tpl?'selected':''}>${v.n}</option>`).join('')}</select><button data-apply>طبّق</button></div><p class="mute">يبدّل المراحل، والمهام تبقى.</p>`:''}
+${list('team','الفريق')}<h2>اسم قسم العملاء</h2><input data-label value="${esc(S.label)}" aria-label="اسم القسم" ${a?'':'disabled'}>${list('clients',esc(S.label))}${boards}
+<h2>منو يوصله التنبيه؟</h2><select data-pub aria-label="التنبيه" ${a?'':'disabled'}>${opts(S.team,S.pub)}</select>
+<h2>مساعد المدير (يسجل الطلبات)</h2><select data-asst aria-label="مساعد المدير" ${a?'':'disabled'}><option value="">ماكو</option>${opts(S.team,S.asst)}</select>
+${a?`<label class="card row" style="margin-top:12px"><input type="checkbox" data-show="Days" ${S.hideDays?'':'checked'}><span>الأيام العالمية بالتقويم</span></label><label class="card row"><input type="checkbox" data-show="Reqs" ${S.hideReqs?'':'checked'}><span>قسم الطلبات</span></label>`:''}`}
+function render(){dirty=false;if(!ready_||!S.boards.length){app.innerHTML=`<p class="mute">${msg||'ديحمّل...'}</p>`;nav.innerHTML='';return}app.innerHTML=`<div class="row"><svg class="logo sm" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#0f4c4a"/><path d="M17 33l10 10 21-22" fill="none" stroke="#f2b33d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg><b>شغلي</b><span class="mute" style="flex:1">${esc(me().name)}</span></div><p class="mute" role="status">${msg}</p>`+view();
+nav.innerHTML=[['today','شغلي'],['board','اللوحة'],['clients',esc(S.label)],['cal','التقويم'],['set','الإعدادات']].map(([k,n])=>`<button class="${tab===k?'on':''}" data-tab="${k}">${n}</button>`).join('');msg='';if(cur)document.getElementById?.('sl-'+cur)?.scrollIntoView({inline:'start',block:'nearest'})}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if('out'in d){logout();return}else if(d.board)bid=d.board;else if(d.sb)sb=d.sb;
+else if(d.rmst){const b=S.boards.find(b=>b.st.some(x=>x.id===d.rmst)),i=b.st.findIndex(x=>x.id===d.rmst);if(b.st.length<3)msg='لازم مرحلتين على الأقل.';else{const to=b.st[i?i-1:1].id;S.tasks.forEach(t=>{if(t.stage===d.rmst)t.stage=to});if(b.appr===d.rmst)b.appr='';if(b.notify===d.rmst)b.notify='';b.st.splice(i,1)}}
+else if(d.rmb){if(S.tasks.some(t=>board(t).id===d.rmb))msg='البورد بيه مهام، ما ينحذف.';else S.boards=S.boards.filter(b=>b.id!==d.rmb)}
+else if(d.tab){tab=d.tab;open=null}else if(d.open)open=d.open;else if('back'in d)open=null;
+else if(d.day)sel=d.day;else if(d.month){const[y,m]=month.split('-').map(Number),x=new Date(y,m-1+Number(d.month),1);month=x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0');sel=month+'-01'}
+else if(d.go){cur=d.go;document.getElementById('sl-'+cur).scrollIntoView({behavior:'smooth',inline:'start',block:'nearest'});return}
+else if('apply'in d){applyTpl(document.getElementById('tpl').value);msg='انطبق القالب.'}
+else if(d.req){const[id,v]=d.req.split(':');S.reqs.find(q=>q.id===id).st=v}
+else if(d.del){S.tasks=S.tasks.filter(t=>t.id!==open);open=null}
+else if('copy'in d){const t=app.querySelector('textarea');navigator.clipboard.writeText(t.value).then(()=>b.textContent='انتسخ ✓').catch(()=>t.select());return}
+else if(d.delrem)S.rem=S.rem.filter(r=>r.id!==d.delrem);
+else if(d.rm){const[k,id]=d.rm.split(':');if(S.tasks.some(t=>t.who===id||t.c===id)||(S.reqs||[]).some(q=>q.c===id))msg='ما ينحذف لأن مربوط بمهام. انقليها أول.';else if(id===S.me||S[k].length<2)msg='ما ينحذف هذا.';else{S.boards.forEach(b=>b.st.forEach(s=>{if(s.lead===id)delete s.lead}));S[k]=S[k].filter(x=>x.id!==id)}}
+else return;save();render()});
+document.addEventListener('input',e=>{if(!('q'in e.target.dataset))return;const q=e.target.value.trim();app.querySelectorAll('[data-open]:not([data-open=reqs])').forEach(b=>b.closest('.card').hidden=!b.textContent.includes(q))});
+document.addEventListener('change',e=>{const el=e.target,d=el.dataset;
+if(d.cf){const[id,k]=d.cf.split(':');S.clients.find(c=>c.id===id)[k]=el.value;save();return}
+if('client'in d)client=el.value;else if(d.role)S.team.find(m=>m.id===d.role).role=el.value.trim();else if('label'in d)S.label=el.value.trim()||S.label;else if(d.appr)cur_b(d.appr).appr=el.value;else if(d.notify)cur_b(d.notify).notify=el.value;else if(d.form)cur_b(d.form).form=el.value;else if(d.bn){if(el.value.trim())cur_b(d.bn).name=el.value.trim()}
+else if(d.sn){if(el.value.trim())stage(d.sn).name=el.value.trim()}else if(d.lead){const s=stage(d.lead);if(el.value)s.lead=el.value;else delete s.lead}else if(d.show)S['hide'+d.show]=!el.checked;
+else if('pub'in d)S.pub=el.value;else if('asst'in d)S.asst=el.value;
+else if(d.next){const t=S.tasks.find(x=>x.id===d.next),st=board(t).st,i=st.findIndex(s=>s.id===t.stage);if(!me().admin&&i>=allowed(t))msg='تنتظر موافقة المدير.';else move(t,st[i+1].id)}
+else if(d.sub)S.tasks.find(x=>x.id===open).subs[d.sub].done=el.checked;
+else if(d.rem)S.rem.find(r=>r.id===d.rem).done=el.checked;
+else if(d.f){const t=S.tasks.find(x=>x.id===open);if(d.f==='stage')move(t,el.value);else{t[d.f]=el.value;if(d.f==='who')t.wait=false}}
+else if(d.name){const[k,id]=d.name.split(':');if(el.value.trim())S[k].find(x=>x.id===id).name=el.value.trim()}
+else return;save();if(d.f!=='note')render()});
+document.addEventListener('scroll',e=>{const box=e.target;if(!box.classList?.contains('slides'))return;const x=box.getBoundingClientRect().right;const hit=[...box.children].find(c=>Math.abs(c.getBoundingClientRect().right-x)<20);if(hit)cur=hit.dataset.slide},true);
+document.addEventListener('submit',e=>{e.preventDefault();const k=e.target.dataset.add,v=Object.fromEntries(new FormData(e.target)),id=uid();
+if(k==='pass'){api('/auth/v1/user',{method:'PUT',body:JSON.stringify({password:v.p})}).then(()=>msg='تغيرت كلمة السر.').catch(()=>msg='ما تغيرت. جرب كلمة أطول.').finally(render);return}
+if(k==='team'){v.email=v.email.trim().toLowerCase();if(S.team.some(m=>m.email.toLowerCase()===v.email)){msg='هذا الإيميل مضاف من قبل.';render();return}}
+const t=S.tasks.find(x=>x.id===open);
+const newTask=(b,o)=>{const s=b.st[0];S.tasks.push({id,stage:s.id,note:'',...o,who:s.lead||o.who,wait:!!s.lead})};
+if(k==='req')(S.reqs=S.reqs||[]).push({id,st:'new',at:day(0),...v});
+else if(k==='accept'){const q=S.reqs.find(x=>x.id===e.target.dataset.id);q.st='ok';newTask(cur_b(v.b),{c:q.c,title:q.text.slice(0,60),note:q.text,tags:'طلب عميل',who:v.who,due:v.due})}
+else if(k==='occ')(S.occ=S.occ||[]).push({date:sel,name:v.name});else if(k==='sub')(t.subs=t.subs||[]).push({text:v.text,done:false});else if(k==='com')(t.coms=t.coms||[]).push({by:S.me,at:day(0),text:v.text});else if(k==='rem')S.rem.push({id,by:S.me,done:false,...v});
+else if(k==='tasks'){const b=cur_b(bid),note=String(b.form||'').split('\n').map(x=>x.trim()).filter(Boolean).map((f,i)=>f+': '+(v['f'+i]||'')).join('\n');newTask(b,{title:v.title,c:v.c,pri:v.pri,who:v.who,due:v.due,note})}
+else if(k==='stage'){const b=cur_b(sb);b.st.splice(b.st.length-1,0,{id,name:v.name})}
+else if(k==='board'){S.boards.push(mk([v.name,['جديد','قيد التنفيذ','مكتمل'],-1,-1,'']));sb=S.boards.at(-1).id}
+else S[k].push({id,...v});save();render()});
+document.addEventListener('input',e=>{if(!('q'in e.target.dataset)&&e.target.closest?.('#app form'))dirty=true});
+welcome.hidden=!!ses;render();sync();
+hello.addEventListener('submit',async e=>{e.preventDefault();e.stopPropagation();lerr.textContent='';try{await auth('password',{email:em.value.trim(),password:pw.value});pw.value='';welcome.hidden=true;msg='';render();sync()}catch(x){lerr.textContent=x.status?'الإيميل أو كلمة السر غلط.':'ماكو اتصال بالنت.'}});
+setInterval(()=>{if(!document.hidden)sync()},30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
+</script>
+</body>
+</html>
